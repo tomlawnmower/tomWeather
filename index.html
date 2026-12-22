@@ -44,7 +44,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:8px}
 .row{position:relative}
 .row svg{display:block}
 .axis{position:sticky;left:0;width:0;height:0;z-index:3;pointer-events:none}
-.axis span{position:absolute;left:0;transform:translateY(-50%);font-size:11px;color:var(--muted);background:var(--card);padding:0 4px;border-radius:3px;opacity:.92}
+.axis span{position:absolute;left:0;transform:translateY(-50%);white-space:nowrap;font-size:11px;color:var(--muted);background:var(--card);padding:0 4px;border-radius:3px;opacity:.92}
+.axis span i{font-style:normal;color:var(--temp);opacity:.75;margin:0 1px}
 .legend{display:flex;align-items:center;gap:8px;padding:6px 14px;color:var(--muted);font-size:13px;position:sticky;left:0;width:max-content}
 .legend s{display:inline-block;width:20px;height:6px;border-radius:3px;background:var(--temp)}
 .legend s.r{background:var(--rain)}
@@ -203,7 +204,7 @@ function render(l,d){
   }).join('');
   $('#out').innerHTML='<p class="loc"></p><div class="card"><div class="scroll"><div class="inner" style="width:'+W+'px">'+
     '<div class="days">'+dayEls+'</div>'+
-    '<div class="charts" id="charts"><div class="row">'+axis(tick,yT,'',isBoth?v=>v+'°F / '+Math.round(toC(v))+'°C':null)+svgT+'</div>'+
+    '<div class="charts" id="charts"><div class="row">'+axis(tick,yT,'',isBoth?v=>v+'<i>/</i>'+Math.round(toC(v)):null)+svgT+'</div>'+
     '<div class="legend"><s></s>Temperature ('+U+')</div>'+
     '<div class="row">'+axis(pt,yP,'')+svgP+'</div>'+
     '<div class="legend"><s class="r"></s>Chance of precipitation (%)<s class="sn"></s>Chance of snow (%, estimated)'+note+'</div>'+
